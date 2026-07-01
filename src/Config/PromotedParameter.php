@@ -8,6 +8,6 @@ namespace Stepapo\FileBuilder\Config;
 class PromotedParameter extends Parameter
 {
 	public bool $final = false;
-	public ?string $visibility = 'public';
+	/** @var 'public'|'protected'|'private'|null */ public ?string $visibility = 'public';
 	public bool $hide = false;
 }

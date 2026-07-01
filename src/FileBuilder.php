@@ -33,16 +33,18 @@ class FileBuilder
 		$class = new ($file->type)($file->name);
 		$namespace = new PhpNamespace($file->namespace);
 		$namespace->add($class);
-		if ($file->extends) {
+		if ($file->extends && ($class instanceof ClassType || $class instanceof InterfaceType)) {
 			$class->setExtends($file->extends);
 			$namespace->addUse($file->extends);
 		}
-		foreach ($file->implements as $implement) {
-			if ($implement->hide) {
-				continue;
+		if ($class instanceof ClassType || $class instanceof EnumType) {
+			foreach ($file->implements as $implement) {
+				if ($implement->hide) {
+					continue;
+				}
+				$class->addImplement($implement->name);
+				$namespace->addUse($implement->name);
 			}
-			$class->addImplement($implement->name);
-			$namespace->addUse($implement->name);
 		}
 		foreach ($file->attributes as $attribute) {
 			if ($attribute->hide) {
@@ -82,8 +84,8 @@ class FileBuilder
 		$phpFile->addNamespace($namespace);
 		return $phpFile;
 	}
-	
-	
+
+
 	public function createMethod(Method $method): PhpMethod
 	{
 		$phpMethod = (new PhpMethod($method->name))
@@ -145,8 +147,8 @@ class FileBuilder
 		}
 		return $phpMethod;
 	}
-	
-	
+
+
 	public function createProperty(Property $property): PhpProperty
 	{
 		$phpProperty = (new PhpProperty($property->name))

@@ -16,7 +16,7 @@ class Method extends Config
 	public bool $final = false;
 	public bool $static = false;
 	public bool $abstract = false;
-	public ?string $visibility = 'public';
+	/** @var 'public'|'protected'|'private'|null */ public ?string $visibility = 'public';
 	#[ToArray] public array $body = [];
 	public ?string $returnType = null;
 	public bool $returnNullable = false;

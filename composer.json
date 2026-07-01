@@ -14,7 +14,7 @@
 		"issues": "https://github.com/stepapo/file-builder/issues"
 	},
 	"require": {
-		"php": ">=8.3",
+		"php": ">=8.5",
 		"nette/php-generator": "^4.2",
 		"stepapo/utils": "^1.0"
 	},
