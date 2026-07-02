@@ -29,8 +29,8 @@ class FileBuilder
 
 	public function createFile(File $file): PhpFile
 	{
-		/** @var ClassType|TraitType|InterfaceType|EnumType $class */
 		$class = new ($file->type)($file->name);
+		\assert($class instanceof ClassType || $class instanceof TraitType || $class instanceof InterfaceType || $class instanceof EnumType);
 		$namespace = new PhpNamespace($file->namespace);
 		$namespace->add($class);
 		if ($file->extends && ($class instanceof ClassType || $class instanceof InterfaceType)) {
@@ -80,7 +80,7 @@ class FileBuilder
 			}
 			$namespace->addUse($use->name);
 		}
-		$phpFile = (new PhpFile())->setStrictTypes();
+		$phpFile = new PhpFile()->setStrictTypes();
 		$phpFile->addNamespace($namespace);
 		return $phpFile;
 	}
@@ -88,7 +88,7 @@ class FileBuilder
 
 	public function createMethod(Method $method): PhpMethod
 	{
-		$phpMethod = (new PhpMethod($method->name))
+		$phpMethod = new PhpMethod($method->name)
 			->setFinal($method->final)
 			->setStatic($method->static)
 			->setAbstract($method->abstract)
@@ -151,7 +151,7 @@ class FileBuilder
 
 	public function createProperty(Property $property): PhpProperty
 	{
-		$phpProperty = (new PhpProperty($property->name))
+		$phpProperty = new PhpProperty($property->name)
 			->setVisibility($property->visibility)
 			->setFinal($property->final)
 			->setStatic($property->static)
@@ -176,7 +176,7 @@ class FileBuilder
 
 	public function createConstant(Constant $constant): PhpConstant
 	{
-		$phpConstant = (new PhpConstant($constant->name))
+		$phpConstant = new PhpConstant($constant->name)
 			->setVisibility($constant->visibility)
 			->setFinal($constant->final)
 			->setValue($constant->value)
