@@ -30,7 +30,7 @@ class FileBuilder
 	public function createFile(File $file): PhpFile
 	{
 		$class = new ($file->type)($file->name);
-		\assert($class instanceof ClassType || $class instanceof TraitType || $class instanceof InterfaceType || $class instanceof EnumType);
+		assert($class instanceof ClassType || $class instanceof TraitType || $class instanceof InterfaceType || $class instanceof EnumType);
 		$namespace = new PhpNamespace($file->namespace);
 		$namespace->add($class);
 		if ($file->extends && ($class instanceof ClassType || $class instanceof InterfaceType)) {
