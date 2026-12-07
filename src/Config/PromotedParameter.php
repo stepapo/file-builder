@@ -9,5 +9,4 @@ class PromotedParameter extends Parameter
 {
 	public bool $final = false;
 	/** @var 'public'|'protected'|'private'|null */ public ?string $visibility = 'public';
-	public bool $hide = false;
 }
